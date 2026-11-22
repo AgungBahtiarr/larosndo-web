@@ -378,6 +378,7 @@ const RegistrationModal = ({
   const [notes, setNotes] = useState("");
   const [coords, setCoords] = useState<Coords | null>(null);
   const [showMap, setShowMap] = useState(false);
+  const [mapLayer, setMapLayer] = useState<"m" | "y">("m");
   const [mapLoading, setMapLoading] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
   const [mapError, setMapError] = useState("");
@@ -386,6 +387,7 @@ const RegistrationModal = ({
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
+  const tileLayerRef = useRef<any>(null);
   const markerRef = useRef<any>(null);
 
   const categoryLabel = category === "home" ? "Rumah" : "Bisnis & Sekolah";
@@ -405,6 +407,7 @@ const RegistrationModal = ({
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
+        tileLayerRef.current = null;
         markerRef.current = null;
       }
     };
@@ -432,10 +435,15 @@ const RegistrationModal = ({
           coords ? 16 : 12,
         );
 
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap",
-          maxZoom: 19,
-        }).addTo(map);
+        const tileLayer = L.tileLayer(
+          `https://mt{s}.google.com/vt/lyrs=${mapLayer}&x={x}&y={y}&z={z}`,
+          {
+            subdomains: ["0", "1", "2", "3"],
+            attribution: "&copy; Google Maps",
+            maxZoom: 20,
+          },
+        ).addTo(map);
+        tileLayerRef.current = tileLayer;
 
         const placeMarker = (lat: number, lng: number) => {
           const rounded = {
@@ -482,6 +490,24 @@ const RegistrationModal = ({
       cancelled = true;
     };
   }, [showMap]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const L = window.L;
+    if (!showMap || !map || !L) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    tileLayerRef.current = L.tileLayer(
+      `https://mt{s}.google.com/vt/lyrs=${mapLayer}&x={x}&y={y}&z={z}`,
+      {
+        subdomains: ["0", "1", "2", "3"],
+        attribution: "&copy; Google Maps",
+        maxZoom: 20,
+      },
+    ).addTo(map);
+  }, [mapLayer, showMap]);
 
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -741,10 +767,36 @@ const RegistrationModal = ({
 
             {showMap && (
               <div className="mt-2.5 rounded-xl overflow-hidden border border-gray-200 dark:border-neutral-700">
-                <div className="px-3 py-1.5 bg-gray-50 dark:bg-neutral-800 text-[11px] text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-neutral-700">
-                  {mapLoading
-                    ? "Memuat peta..."
-                    : "Klik atau geser pin pada peta ke titik rumah Anda."}
+                <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-gray-50 dark:bg-neutral-800 text-[11px] text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-neutral-700">
+                  <span>
+                    {mapLoading
+                      ? "Memuat peta..."
+                      : "Klik atau geser pin pada peta ke titik rumah Anda."}
+                  </span>
+                  <div className="inline-flex rounded-md border border-gray-300 dark:border-neutral-600 overflow-hidden shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setMapLayer("m")}
+                      className={`px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                        mapLayer === "m"
+                          ? "bg-brand text-brand-foreground"
+                          : "bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-neutral-700"
+                      }`}
+                    >
+                      Peta
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMapLayer("y")}
+                      className={`px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                        mapLayer === "y"
+                          ? "bg-brand text-brand-foreground"
+                          : "bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-neutral-700"
+                      }`}
+                    >
+                      Satelit
+                    </button>
+                  </div>
                 </div>
                 <div
                   ref={mapContainerRef}
