@@ -1,25 +1,31 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { guideArticles, type GuideArticle } from "@/data/seo-pages";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
-export function getStaticPaths() {
-  return guideArticles.map((article) => ({
-    params: { slug: article.slug },
+export async function getStaticPaths() {
+  const articles = await getCollection("panduan");
+  return articles.map((article) => ({
+    params: { slug: article.id },
     props: { article },
   }));
 }
 
-const { article } = Astro.props as { article: GuideArticle };
-const related = guideArticles.filter((a) => a.slug !== article.slug);
+const { article } = Astro.props as { article: CollectionEntry<"panduan"> };
+const { Content } = await render(article);
+
+const allArticles = (await getCollection("panduan")).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+const related = allArticles.filter((a) => a.id !== article.id).slice(0, 4);
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: article.title,
-  description: article.description,
+  headline: article.data.title,
+  description: article.data.description,
   image: "https://laros.net.id/laros.png",
-  datePublished: article.publishedAt,
-  dateModified: article.publishedAt,
+  datePublished: article.data.publishedAt,
+  dateModified: article.data.publishedAt,
   inLanguage: "id-ID",
   author: {
     "@type": "Organization",
@@ -34,7 +40,7 @@ const articleSchema = {
       url: "https://laros.net.id/laros.png",
     },
   },
-  mainEntityOfPage: `https://laros.net.id/panduan/${article.slug}/`,
+  mainEntityOfPage: `https://laros.net.id/panduan/${article.id}/`,
 };
 
 const breadcrumbSchema = {
@@ -46,16 +52,16 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 3,
-      name: article.title,
-      item: `https://laros.net.id/panduan/${article.slug}/`,
+      name: article.data.title,
+      item: `https://laros.net.id/panduan/${article.id}/`,
     },
   ],
 };
 ---
 
 <BaseLayout
-  title={`${article.title} | PT Lare Osing Ndo`}
-  description={article.description}
+  title={`${article.data.title} | PT Lare Osing Ndo`}
+  description={article.data.description}
   type="article"
 >
   <Fragment slot="head">
@@ -78,52 +84,58 @@ const breadcrumbSchema = {
         <span class="mx-2" aria-hidden="true">/</span>
         <a href="/panduan" class="hover:text-brand">Panduan</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <span class="text-gray-900 dark:text-white font-medium">{article.category}</span>
+        <span class="text-gray-900 dark:text-white font-medium">{article.data.category}</span>
       </nav>
 
       <header class="mb-10">
         <div class="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
-          <span class="text-brand font-semibold">{article.category}</span>
+          <span class="text-brand font-semibold">{article.data.category}</span>
           <span aria-hidden="true">•</span>
-          <time datetime={article.publishedAt}>{article.publishedAt}</time>
+          <time datetime={article.data.publishedAt}>{article.data.publishedAt}</time>
           <span aria-hidden="true">•</span>
-          <span>{article.readTime}</span>
+          <span>{article.data.readTime}</span>
         </div>
         <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
-          {article.title}
+          {article.data.title}
         </h1>
         <p class="text-lg text-gray-600 dark:text-gray-300">
-          {article.description}
+          {article.data.description}
         </p>
       </header>
 
-      <div class="space-y-8">
-        {
-          article.sections.map((section) => (
-            <section>
-              <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                {section.heading}
-              </h2>
-              <div class="space-y-3 text-gray-700 dark:text-gray-300 leading-relaxed">
-                {section.paragraphs.map((p) => <p>{p}</p>)}
-              </div>
-              {section.bullets && (
-                <ul class="mt-4 space-y-2 list-disc pl-5 text-gray-700 dark:text-gray-300">
-                  {section.bullets.map((b) => <li>{b}</li>)}
-                </ul>
-              )}
-            </section>
-          ))
-        }
+      <div class="guide-content">
+        <Content />
       </div>
 
-      <div class="mt-12 p-6 rounded-2xl bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="mt-10 p-6 rounded-2xl bg-brand/5 dark:bg-neutral-900 border border-brand/25 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand mb-1">
+            Aplikasi Pelanggan My Laros
+          </p>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">
+            Bayar bulanan, atur WiFi, dan lapor gangguan dari HP
+          </h2>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
+            Unduh aplikasi resmi My Laros di Google Play Store untuk mengelola layanan internet Anda dengan mudah.
+          </p>
+        </div>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.laros.mylaros"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center shrink-0 min-h-11 px-5 py-2.5 rounded-lg border border-brand text-brand hover:bg-brand hover:text-brand-foreground font-semibold transition-colors"
+        >
+          Unduh di Play Store
+        </a>
+      </div>
+
+      <div class="mt-6 p-6 rounded-2xl bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 class="text-lg font-bold text-gray-900 dark:text-white">
-            Siap pasang WiFi tanpa FUP di Banyuwangi?
+            Siap pasang WiFi gratis biaya pasang di Banyuwangi?
           </h2>
           <p class="text-sm text-gray-600 dark:text-gray-300">
-            Pilih paket rumah atau bisnis dan cek ketersediaan ODP di alamat Anda.
+            Pilih paket rumah tanpa FUP mulai Rp 100.000/bulan atau konsultasi paket bisnis &amp; sekolah.
           </p>
         </div>
         <a
@@ -142,12 +154,12 @@ const breadcrumbSchema = {
           {
             related.map((item) => (
               <a
-                href={`/panduan/${item.slug}`}
+                href={`/panduan/${item.id}`}
                 class="block p-4 rounded-xl border border-gray-200 dark:border-neutral-800 hover:border-brand transition-colors"
               >
-                <p class="text-xs font-semibold text-brand mb-1">{item.category}</p>
+                <p class="text-xs font-semibold text-brand mb-1">{item.data.category}</p>
                 <p class="font-semibold text-gray-900 dark:text-white text-sm">
-                  {item.title}
+                  {item.data.title}
                 </p>
               </a>
             ))
@@ -157,3 +169,96 @@ const breadcrumbSchema = {
     </div>
   </article>
 </BaseLayout>
+
+<style is:global>
+  .guide-content h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #111827;
+  }
+  .dark .guide-content h2 {
+    color: #ffffff;
+  }
+  .guide-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+  }
+  .dark .guide-content h3 {
+    color: #ffffff;
+  }
+  .guide-content p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: #374151;
+  }
+  .dark .guide-content p {
+    color: #d1d5db;
+  }
+  .guide-content ul,
+  .guide-content ol {
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-left: 1.25rem;
+    color: #374151;
+  }
+  .guide-content ul {
+    list-style-type: disc;
+  }
+  .guide-content ol {
+    list-style-type: decimal;
+  }
+  .dark .guide-content ul,
+  .dark .guide-content ol {
+    color: #d1d5db;
+  }
+  .guide-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+  .guide-content a {
+    color: hsl(var(--brand));
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .guide-content strong {
+    color: #111827;
+    font-weight: 600;
+  }
+  .dark .guide-content strong {
+    color: #ffffff;
+  }
+  .guide-content table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .guide-content th,
+  .guide-content td {
+    border: 1px solid #e5e7eb;
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+  }
+  .dark .guide-content th,
+  .dark .guide-content td {
+    border-color: #262626;
+  }
+  .guide-content th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #111827;
+  }
+  .dark .guide-content th {
+    background-color: #171717;
+    color: #ffffff;
+  }
+</style>

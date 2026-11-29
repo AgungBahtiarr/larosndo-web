@@ -266,9 +266,17 @@ const PricingSection = ({
         )}
 
         <p className="mt-4 text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-          *Semua paket tanpa FUP dan gratis survei lokasi. Tersedia juga layanan
-          Internet Dedicated, IP Transit BGP, Metro-E, dan Managed Service untuk
-          bisnis maupun instansi di Banyuwangi.
+          *Semua paket rumah gratis biaya pasang, tanpa FUP, dan gratis survei lokasi.
+          Bayar bulanan, atur WiFi, &amp; lapor gangguan mudah lewat aplikasi{" "}
+          <a
+            href="https://play.google.com/store/apps/details?id=com.laros.mylaros"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand font-semibold hover:underline"
+          >
+            My Laros
+          </a>
+          . Tersedia juga Internet Dedicated, IP Transit BGP, Metro-E, dan Managed Service di Banyuwangi.
         </p>
       </div>
 

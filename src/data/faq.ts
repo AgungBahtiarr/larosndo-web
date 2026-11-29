@@ -25,8 +25,8 @@ export const faqItems: FaqItem[] = [
       "Jaringan fiber optik kami melayani wilayah Kabupaten Banyuwangi, meliputi Banyuwangi Kota, Rogojampi, Glagah, Giri, Kabat, Cluring, Genteng, Srono, Muncar, Singojuruh, Kalibaru, Songgon, dan sekitarnya. Anda dapat mengecek ketersediaan titik ODP terdekat langsung melalui WhatsApp tim kami.",
   },
   {
-    question: "Berapa lama proses pemasangan baru berlangsung?",
+    question: "Berapa biaya dan lama proses pemasangan baru berlangsung?",
     answer:
-      "Setelah konfirmasi alamat dan ketersediaan titik ODP, tim teknisi lokal kami menjadwalkan instalasi dalam 1×24 jam dengan proses pemasangan standar di lokasi sekitar 2–3 jam.",
+      "Untuk seluruh paket WiFi rumahan, biaya pemasangan GRATIS dan cek titik ODP juga tidak dipungut biaya. Setelah jadwal disepakati, tim teknisi lokal memasang dalam 1×24 jam dengan pengerjaan sekitar 2–3 jam di lokasi. Setelah aktif, Anda bisa bayar tagihan bulanan, atur WiFi, dan lapor gangguan lewat aplikasi My Laros di Google Play Store.",
   },
 ];
