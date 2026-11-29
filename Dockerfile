@@ -1,15 +1,21 @@
-FROM oven/bun:1-slim AS builder
+FROM oven/bun:1-alpine AS deps
 
 WORKDIR /app
 
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-ENV ASTRO_TELEMETRY_DISABLED=1
 
 COPY package.json bun.lockb ./
 RUN bun install --frozen-lockfile --production
 
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+ENV ASTRO_TELEMETRY_DISABLED=1
+
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN bun run build
+RUN npm run build
 
 FROM nginx:alpine AS runner
 
