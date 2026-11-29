@@ -1,8 +1,9 @@
-FROM oven/bun:1-alpine AS builder
+FROM oven/bun:1-slim AS builder
 
 WORKDIR /app
 
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+ENV ASTRO_TELEMETRY_DISABLED=1
 
 COPY package.json bun.lockb ./
 RUN bun install --frozen-lockfile --production
