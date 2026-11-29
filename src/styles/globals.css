@@ -30,7 +30,9 @@
     --brand: 27 96% 61%;
     --brand-hover: 25 95% 53%;
     --brand-foreground: 0 0% 6%;
-    --radius: 0.5rem
+    --radius: 0.5rem;
+    --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1)
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -140,5 +142,105 @@
     animation: none;
     opacity: 0.6;
     transform: translateX(60%);
+  }
+  .hero-enter,
+  html.js-motion [data-reveal],
+  html.js-motion [data-reveal-line],
+  .m-card,
+  .m-btn {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 620ms var(--m-ease-enter) both;
+}
+
+.hero-enter-1 {
+  animation-delay: 0ms;
+}
+
+.hero-enter-2 {
+  animation-delay: 70ms;
+}
+
+.hero-enter-3 {
+  animation-delay: 140ms;
+}
+
+.hero-enter-4 {
+  animation-delay: 220ms;
+}
+
+.hero-enter-5 {
+  animation-delay: 300ms;
+}
+
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms var(--m-ease-enter),
+    transform 550ms var(--m-ease-enter);
+  will-change: opacity, transform;
+}
+
+html.js-motion [data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+html.js-motion [data-reveal-line] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--m-ease-enter) 120ms;
+}
+
+html.js-motion [data-reveal-line="visible"] {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-card {
+    transition:
+      transform 180ms var(--m-ease),
+      border-color 180ms var(--m-ease),
+      box-shadow 180ms var(--m-ease);
+  }
+
+  .m-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .m-btn {
+    transition:
+      transform 150ms var(--m-ease),
+      background-color 150ms var(--m-ease),
+      border-color 150ms var(--m-ease),
+      color 150ms var(--m-ease);
+  }
+
+  .m-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .m-btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
   }
 }

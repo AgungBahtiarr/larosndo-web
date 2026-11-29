@@ -193,7 +193,7 @@ const PricingSection = ({
   return (
     <section id="pricing" className="bg-white dark:bg-neutral-950 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <div className="text-center max-w-2xl mx-auto mb-8" data-reveal>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-3 text-balance">
             Daftar Harga &amp; Paket WiFi Banyuwangi
           </h2>
@@ -246,6 +246,7 @@ const PricingSection = ({
           id="panel-pricing"
           role="tabpanel"
           aria-labelledby={category === "home" ? "tab-home" : "tab-business"}
+          data-reveal
           className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
         >
           {activePlans.map((plan) => (
@@ -353,7 +354,7 @@ const PricingCard = ({
         <button
           type="button"
           onClick={onSelect}
-          className={`inline-flex items-center justify-center w-full min-h-11 font-semibold py-2.5 px-4 rounded-lg text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+          className={`m-btn inline-flex items-center justify-center w-full min-h-11 font-semibold py-2.5 px-4 rounded-lg text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
             plan.recommended
               ? "bg-brand hover:bg-brand-hover text-brand-foreground"
               : "bg-gray-900 hover:bg-gray-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-white"

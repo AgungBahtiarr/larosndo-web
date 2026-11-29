@@ -3,7 +3,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 const ContactSection = () => {
   return (
     <section id="contact" className="py-20 bg-white dark:bg-neutral-950 border-t border-gray-100 dark:border-neutral-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-5 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl p-8 md:p-10 flex flex-col justify-center">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">

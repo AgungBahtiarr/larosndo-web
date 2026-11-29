@@ -36,10 +36,10 @@ const breadcrumbSchema = {
         <span class="text-gray-900 dark:text-white font-medium">Panduan</span>
       </nav>
 
-      <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+      <h1 class="hero-enter hero-enter-1 text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
         Panduan Internet &amp; Jaringan
       </h1>
-      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mb-12">
+      <p class="hero-enter hero-enter-2 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mb-12">
         Informasi praktis untuk membantu keluarga, sekolah, dan pelaku usaha di
         Banyuwangi memilih layanan internet fiber optik yang tepat.
       </p>
@@ -47,7 +47,7 @@ const breadcrumbSchema = {
       <div class="grid md:grid-cols-3 gap-6">
         {
           articles.map((article) => (
-            <article class="flex flex-col justify-between bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-2xl p-6 shadow-sm hover:border-brand/60 transition-colors">
+            <article class="m-card flex flex-col justify-between bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-2xl p-6 shadow-sm hover:border-brand/60 transition-colors">
               <div>
                 <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-3">
                   <span class="font-semibold text-brand">{article.data.category}</span>

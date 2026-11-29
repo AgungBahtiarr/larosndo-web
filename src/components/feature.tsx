@@ -39,7 +39,7 @@ const FeaturesSection = () => {
   return (
     <section id="features" className="bg-gray-50 dark:bg-neutral-900/60 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-12" data-reveal>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-3">
             Keunggulan Internet Fiber Optik Banyuwangi
           </h2>
@@ -50,7 +50,7 @@ const FeaturesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5 bg-white dark:bg-neutral-900 p-8 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
+          <div data-reveal className="lg:col-span-5 bg-white dark:bg-neutral-900 p-8 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-brand/10 mb-6">
                 <ZapIcon className="h-6 w-6 text-brand" aria-hidden="true" />
@@ -157,7 +157,11 @@ const FeaturesSection = () => {
             </ul>
           </div>
 
-          <div className="lg:col-span-7 bg-white dark:bg-neutral-900 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm divide-y divide-gray-100 dark:divide-neutral-800 flex flex-col justify-center">
+          <div
+            data-reveal
+            style={{ transitionDelay: "80ms" }}
+            className="lg:col-span-7 bg-white dark:bg-neutral-900 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm divide-y divide-gray-100 dark:divide-neutral-800 flex flex-col justify-center"
+          >
             {secondaryFeatures.map((item) => (
               <FeatureRow
                 key={item.title}

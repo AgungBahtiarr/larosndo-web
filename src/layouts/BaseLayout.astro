@@ -141,6 +141,9 @@ const faqSchema = {
           if (stored === "dark" || (!stored && prefersDark)) {
             document.documentElement.classList.add("dark");
           }
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("js-motion");
+          }
         } catch (e) {}
       })();
     </script>
@@ -317,5 +320,40 @@ const faqSchema = {
     </main>
     <Footer />
     <FloatingWA />
+    <script is:inline>
+      (function () {
+        if (!document.documentElement.classList.contains("js-motion")) return;
+        var targets = document.querySelectorAll("[data-reveal], [data-reveal-line]");
+        if (!targets.length) return;
+        if (!("IntersectionObserver" in window)) {
+          document.documentElement.classList.remove("js-motion");
+          return;
+        }
+        var reveal = function (el) {
+          if (el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "visible");
+          if (el.hasAttribute("data-reveal-line")) el.setAttribute("data-reveal-line", "visible");
+        };
+        var observer = new IntersectionObserver(
+          function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                reveal(entries[i].target);
+                observer.unobserve(entries[i].target);
+              }
+            }
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -36px 0px" },
+        );
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        for (var j = 0; j < targets.length; j++) {
+          var rect = targets[j].getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            reveal(targets[j]);
+          } else {
+            observer.observe(targets[j]);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

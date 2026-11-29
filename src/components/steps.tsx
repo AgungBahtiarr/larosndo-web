@@ -23,7 +23,7 @@ const StepsSection = () => {
   return (
     <section className="py-16 sm:py-20 bg-gray-50 dark:bg-neutral-900/60 border-y border-gray-200/70 dark:border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12" data-reveal>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-2.5 text-balance">
             Cara Berlangganan dalam 3 Langkah
           </h2>
@@ -35,6 +35,7 @@ const StepsSection = () => {
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-8 max-w-xl mx-auto md:max-w-none">
           <div
             aria-hidden="true"
+            data-reveal-line
             className="hidden md:block absolute top-5 left-[16%] right-[16%] h-px bg-gray-200 dark:bg-neutral-800"
           />
 
@@ -43,6 +44,8 @@ const StepsSection = () => {
             return (
               <div
                 key={item.step}
+                data-reveal
+                style={{ transitionDelay: `${idx * 90}ms` }}
                 className={`relative flex flex-row md:flex-col items-start md:items-center md:text-center gap-4 md:gap-0 ${
                   isLast ? "" : "pb-8 md:pb-0"
                 }`}

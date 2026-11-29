@@ -9,7 +9,7 @@ import { faqItems } from "@/data/faq";
 const FAQSection = () => {
   return (
     <section id="faq" className="py-20 bg-white dark:bg-neutral-950">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center text-gray-900 dark:text-white mb-10 text-balance">
           Pertanyaan Umum Seputar Pasang WiFi Banyuwangi
         </h2>
