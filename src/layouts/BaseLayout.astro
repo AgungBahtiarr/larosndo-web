@@ -6,87 +6,45 @@ import Footer from "@/components/Footer.astro";
 import FloatingWA from "@/components/FloatingWA.astro";
 import { SEO } from "astro-seo";
 import reviewsData from "@/data/reviews.json";
+import { faqItems } from "@/data/faq";
+import { banyuwangiDistricts } from "@/data/seo-pages";
 
 export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   type?: string;
   noindex?: boolean;
+  includeFaqSchema?: boolean;
 }
 
 const {
-  title = "PT Lare Osing Ndo | Pasang WiFi & Internet Fiber Banyuwangi",
-  description = "Pasang WiFi & internet fiber optik cepat di Banyuwangi mulai Rp 100.000/bulan tanpa FUP. Layanan ISP resmi untuk rumah, sekolah, & bisnis 24/7.",
+  title = "PT Lare Osing Ndo (Laros Net) | ISP & Pasang WiFi Banyuwangi",
+  description = "ISP fiber optik resmi di Banyuwangi. Pasang WiFi rumah unlimited tanpa FUP mulai Rp 100.000/bulan serta internet dedicated sekolah & bisnis 24/7.",
   image = "/laros.png",
+  imageAlt,
   type = "website",
   noindex = false,
+  includeFaqSchema = false,
 } = Astro.props as Props;
 
+const resolvedImageAlt = imageAlt ?? title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 const currentYear = new Date().getFullYear();
 
-const banyuwangiAreas = [
-  "Banyuwangi Kota",
-  "Rogojampi",
-  "Glagah",
-  "Giri",
-  "Kabat",
-  "Cluring",
-  "Genteng",
-  "Srono",
-  "Muncar",
-  "Singojuruh",
-  "Kalibaru",
-  "Songgon",
-];
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Pilihan kecepatan internet apa saja yang tersedia?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Untuk paket rumah, tersedia pilihan mulai 15 Mbps (Rp 100.000/bulan), 25 Mbps (Rp 150.000/bulan), hingga 50 Mbps (Rp 200.000/bulan). Untuk kebutuhan sekolah dan bisnis, tersedia paket Dedicated hingga 1 Gbps+ sesuai kebutuhan.",
-      },
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
     },
-    {
-      "@type": "Question",
-      name: "Apakah ada batasan kuota (FUP) pada paket internet?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Tidak ada. Semua paket internet PT Lare Osing Ndo bersifat unlimited tanpa Fair Usage Policy (FUP) dan tanpa penurunan kecepatan.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Apakah tersedia layanan khusus untuk bisnis atau sekolah?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Ya, kami menyediakan layanan Dedicated Internet dengan SLA terjamin, dukungan teknis prioritas, opsi IP Public statis, serta penawaran khusus untuk instansi pendidikan dan perusahaan.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Wilayah mana saja yang sudah terjangkau jaringan PT Lare Osing Ndo?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Jaringan fiber optik kami melayani wilayah Kabupaten Banyuwangi, meliputi Banyuwangi Kota, Rogojampi, Glagah, Kabat, Cluring, Genteng, dan sekitarnya. Hubungi kami untuk pengecekan titik ODP terdekat di alamat Anda.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Berapa lama proses pemasangan baru berlangsung?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Setelah konfirmasi alamat dan ketersediaan jaringan, tim teknisi lokal kami dapat melakukan instalasi dalam 1×24 jam.",
-      },
-    },
-  ],
+  })),
 };
 ---
 
@@ -112,7 +70,7 @@ const faqSchema = {
           siteName: "PT Lare Osing Ndo",
         },
         image: {
-          alt: "PT Lare Osing Ndo - ISP Fiber Optik Banyuwangi",
+          alt: resolvedImageAlt,
         },
       }}
       twitter={{
@@ -120,7 +78,7 @@ const faqSchema = {
         title: title,
         description: description,
         image: imageURL.href,
-        imageAlt: "PT Lare Osing Ndo - Pasang WiFi & Internet Fiber Banyuwangi",
+        imageAlt: resolvedImageAlt,
       }}
       extend={{
         link: [
@@ -151,11 +109,6 @@ const faqSchema = {
             content: "width=device-width, initial-scale=1.0",
           },
           { name: "generator", content: Astro.generator },
-          {
-            name: "keywords",
-            content:
-              "pasang wifi banyuwangi, internet banyuwangi, ISP Banyuwangi, internet fiber optik banyuwangi, wifi rumah banyuwangi, wifi gaming banyuwangi, low latency gaming, internet murah banyuwangi, internet unlimited tanpa FUP, internet dedicated banyuwangi, ip transit banyuwangi, PT Lare Osing Ndo, pasang wifi rogojampi, pasang wifi genteng, provider internet terbaik banyuwangi",
-          },
           { name: "author", content: "PT Lare Osing Ndo" },
           { name: "publisher", content: "PT Lare Osing Ndo" },
           {
@@ -199,6 +152,7 @@ const faqSchema = {
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://laros.net.id/#organization",
         name: "PT Lare Osing Ndo",
         alternateName: ["Laros Net", "LAROS", "LarosNdo"],
         url: "https://laros.net.id",
@@ -226,9 +180,9 @@ const faqSchema = {
           "https://www.facebook.com/larosnet",
           "https://www.instagram.com/larosnet",
         ],
-        areaServed: banyuwangiAreas.map((area) => ({
+        areaServed: banyuwangiDistricts.map((district) => ({
           "@type": "AdministrativeArea",
-          name: area,
+          name: district.name,
         })),
       })}
     />
@@ -240,6 +194,10 @@ const faqSchema = {
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": "https://laros.net.id/#localbusiness",
+        parentOrganization: {
+          "@id": "https://laros.net.id/#organization",
+        },
         name: "PT Lare Osing Ndo",
         url: "https://laros.net.id",
         image: "https://laros.net.id/laros.png",
@@ -316,12 +274,15 @@ const faqSchema = {
       })}
     />
 
-    <!-- Structured Data - FAQPage -->
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(faqSchema)}
-    />
+    {
+      includeFaqSchema && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(faqSchema)}
+        />
+      )
+    }
 
     <!-- Website Schema -->
     <script
@@ -330,11 +291,17 @@ const faqSchema = {
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": "https://laros.net.id/#website",
         name: "PT Lare Osing Ndo",
         alternateName: "LAROS",
         url: "https://laros.net.id",
+        inLanguage: "id-ID",
+        publisher: {
+          "@id": "https://laros.net.id/#organization",
+        },
       })}
     />
+    <slot name="head" />
   </head>
 
   <body class="bg-white dark:bg-neutral-950 transition-colors duration-300">

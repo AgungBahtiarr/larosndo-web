@@ -13,7 +13,7 @@
 
 - [Internet Rumah Tanpa FUP](https://laros.net.id/internet-rumah): Informasi lengkap paket WiFi rumah 15/25/50 Mbps tanpa FUP.
 - [Internet Dedicated Bisnis & Sekolah](https://laros.net.id/internet-dedicated-bisnis): Solusi bandwidth simetris 1:1, SLA 99,5%, IP Publik Statis, BGP/VLAN.
-- [Panduan Internet & Jaringan](https://laros.net.id/panduan): Artikel cara memilih WiFi tanpa FUP, mengenal titik ODP, dan perbedaan dedicated vs broadband.
+- [Panduan Internet & Jaringan](https://laros.net.id/panduan): Artikel daftar harga WiFi murah tanpa FUP, tips WiFi gaming low latency, kebutuhan bandwidth sekolah ANBK/CBT, biaya & alur pasang ODP, dan perbedaan dedicated vs broadband.
 - [Jangkauan Kecamatan Banyuwangi](https://laros.net.id/jangkauan/rogojampi): Halaman detail jangkauan untuk Banyuwangi Kota, Rogojampi, Glagah, Giri, Kabat, Cluring, Genteng, Srono, Muncar, Singojuruh, Kalibaru, dan Songgon.
 
 ## Keunggulan Jaringan

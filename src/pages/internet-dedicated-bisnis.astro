@@ -13,21 +13,43 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Internet Dedicated Bisnis & Sekolah",
-      item: "https://laros.net.id/internet-dedicated-bisnis",
+      item: "https://laros.net.id/internet-dedicated-bisnis/",
     },
   ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Internet Dedicated Bisnis, Sekolah & Instansi Banyuwangi",
+  serviceType: "Dedicated Business Fiber Internet",
+  description:
+    "Layanan internet dedicated simetris 1:1 berbasis multi-link backbone dengan target SLA uptime 99,5%, IP Publik Statis, BGP/VLAN, IP Transit, dan Metro-E di Kabupaten Banyuwangi.",
+  provider: {
+    "@id": "https://laros.net.id/#organization",
+  },
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Kabupaten Banyuwangi",
+  },
 };
 ---
 
 <BaseLayout
-  title="Internet Dedicated Bisnis & Sekolah Banyuwangi | PT Lare Osing Ndo"
-  description="Layanan internet dedicated simetris 1:1 dengan SLA uptime 99,5%, IP Publik Statis, BGP/VLAN, IP Transit, dan Metro-E untuk kantor, sekolah, kampus, dan instansi di Banyuwangi."
+  title="Internet Dedicated Bisnis, Sekolah & IP Transit Banyuwangi | Laros Net"
+  description="Layanan internet dedicated simetris 1:1 di Banyuwangi dengan SLA 99,5%, IP Publik Statis, BGP/VLAN, IP Transit, & Metro-E. Andal untuk kantor, hotel, kampus, dan ujian ANBK sekolah."
+  includeFaqSchema={true}
 >
   <Fragment slot="head">
     <script
       is:inline
       type="application/ld+json"
       set:html={JSON.stringify(breadcrumbSchema)}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(serviceSchema)}
     />
   </Fragment>
 
@@ -39,7 +61,7 @@ const breadcrumbSchema = {
         <span class="text-gray-900 dark:text-white font-medium">Bisnis & Sekolah</span>
       </nav>
       <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-5 text-balance">
-        Internet Dedicated Simetris untuk Bisnis, Sekolah & Instansi
+        Internet Dedicated Bisnis, Sekolah &amp; IP Transit di Banyuwangi
       </h1>
       <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mb-8">
         Koneksi 1:1 berbasis multi-link backbone dengan auto-failover, target SLA uptime 99,5%,
@@ -63,6 +85,50 @@ const breadcrumbSchema = {
   </section>
 
   <PricingSection client:visible initialCategory="business" />
+
+  <section class="bg-gray-50 dark:bg-neutral-900 py-14 border-t border-gray-200 dark:border-neutral-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
+        Solusi per Segmen Usaha &amp; Instansi
+      </h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            Sekolah &amp; Kampus (Ujian ANBK/CBT)
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Bandwidth simetris 1:1 dan jalur backup otomatis agar pelaksanaan ujian CBT, ANBK, dan pembelajaran digital berjalan lancar.
+          </p>
+          <a href="/panduan/internet-sekolah-ujian-anbk-cbt-banyuwangi" class="text-sm font-semibold text-brand hover:underline">
+            Panduan Bandwidth Sekolah →
+          </a>
+        </div>
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            Kantor, UMKM &amp; Ruko
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Koneksi stabil dengan target SLA 99,5% dan opsi IP Publik Statis untuk server lokal, CCTV, VPN, dan sistem kasir cloud.
+          </p>
+          <a href="/panduan/internet-dedicated-vs-broadband-untuk-bisnis-sekolah" class="text-sm font-semibold text-brand hover:underline">
+            Dedicated vs Broadband →
+          </a>
+        </div>
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            Hotel, Villa, Industri &amp; IP Transit
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Mendukung BGP, VLAN, Metro-E, serta Managed Service dengan monitoring proaktif NOC 24/7 dan jalur redundancy ganda.
+          </p>
+          <a href="/#contact" class="text-sm font-semibold text-brand hover:underline">
+            Konsultasi Kebutuhan →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <FeaturesSection />
   <FAQSection client:visible />
 </BaseLayout>

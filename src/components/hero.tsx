@@ -14,8 +14,11 @@ const HeroSection = ({ children }: HeroSectionProps) => {
       />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
         {children && <div className="mb-6">{children}</div>}
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight sm:whitespace-nowrap text-gray-900 dark:text-white mb-5">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-brand mb-3">
           Connected To A Better Future
+        </p>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance text-gray-900 dark:text-white mb-5">
+          Internet Fiber Optik Cepat &amp; Tanpa FUP di Banyuwangi
         </h1>
         <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mb-8 text-balance">
           Internet fiber optik cepat &amp; stabil di Banyuwangi — andal 24/7

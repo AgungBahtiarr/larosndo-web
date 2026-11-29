@@ -1,0 +1,50 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) | PT Lare Osing Ndo"
+  description="Halaman yang Anda cari tidak ditemukan di situs PT Lare Osing Ndo."
+  noindex={true}
+>
+  <section class="bg-gray-50 dark:bg-neutral-900 py-24 min-h-[70vh] flex items-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand mb-3">
+        Error 404
+      </p>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+        Halaman Tidak Ditemukan
+      </h1>
+      <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto mb-8">
+        Maaf, alamat halaman yang Anda tuju tidak tersedia atau sudah dipindahkan.
+        Silakan kembali ke beranda atau jelajahi layanan internet fiber kami.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center min-h-11 px-6 py-3 rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground font-semibold transition-colors"
+        >
+          Kembali ke Beranda
+        </a>
+        <a
+          href="/internet-rumah"
+          class="inline-flex items-center justify-center min-h-11 px-5 py-3 rounded-lg border border-gray-300 dark:border-neutral-700 text-gray-900 dark:text-white hover:border-brand font-semibold transition-colors"
+        >
+          Internet Rumah
+        </a>
+        <a
+          href="/internet-dedicated-bisnis"
+          class="inline-flex items-center justify-center min-h-11 px-5 py-3 rounded-lg border border-gray-300 dark:border-neutral-700 text-gray-900 dark:text-white hover:border-brand font-semibold transition-colors"
+        >
+          Dedicated Bisnis
+        </a>
+        <a
+          href="/panduan"
+          class="inline-flex items-center justify-center min-h-11 px-5 py-3 rounded-lg border border-gray-300 dark:border-neutral-700 text-gray-900 dark:text-white hover:border-brand font-semibold transition-colors"
+        >
+          Panduan
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

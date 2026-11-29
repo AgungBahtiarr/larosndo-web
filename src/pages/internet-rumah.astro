@@ -14,21 +14,63 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Internet Rumah",
-      item: "https://laros.net.id/internet-rumah",
+      item: "https://laros.net.id/internet-rumah/",
+    },
+  ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Pasang WiFi & Internet Fiber Rumah Tanpa FUP Banyuwangi",
+  serviceType: "Residential Fiber Internet",
+  description:
+    "Layanan internet fiber optik rumah unlimited tanpa FUP dengan pilihan kecepatan 15 Mbps, 25 Mbps, dan 50 Mbps di Kabupaten Banyuwangi.",
+  provider: {
+    "@id": "https://laros.net.id/#organization",
+  },
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Kabupaten Banyuwangi",
+  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Paket Basic 15 Mbps",
+      price: "100000",
+      priceCurrency: "IDR",
+    },
+    {
+      "@type": "Offer",
+      name: "Paket Pro 25 Mbps",
+      price: "150000",
+      priceCurrency: "IDR",
+    },
+    {
+      "@type": "Offer",
+      name: "Paket Premium 50 Mbps",
+      price: "200000",
+      priceCurrency: "IDR",
     },
   ],
 };
 ---
 
 <BaseLayout
-  title="Pasang WiFi Rumah Unlimited Tanpa FUP Banyuwangi | PT Lare Osing Ndo"
-  description="Paket pasang WiFi rumah fiber optik di Banyuwangi mulai Rp 100.000/bulan tanpa FUP. Pilihan kecepatan 15 Mbps, 25 Mbps, dan 50 Mbps dengan pemasangan cepat 1x24 jam."
+  title="Harga Pasang WiFi Rumah Murah Tanpa FUP Banyuwangi | Laros Net"
+  description="Daftar harga pasang WiFi rumah murah di Banyuwangi mulai Rp 100.000/bulan unlimited tanpa FUP (15, 25, 50 Mbps). Cocok untuk WFH, streaming 4K, dan WiFi gaming ping rendah."
+  includeFaqSchema={true}
 >
   <Fragment slot="head">
     <script
       is:inline
       type="application/ld+json"
       set:html={JSON.stringify(breadcrumbSchema)}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(serviceSchema)}
     />
   </Fragment>
 
@@ -40,7 +82,7 @@ const breadcrumbSchema = {
         <span class="text-gray-900 dark:text-white font-medium">Internet Rumah</span>
       </nav>
       <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-5 text-balance">
-        Pasang WiFi Rumah Fiber Optik Tanpa FUP di Banyuwangi
+        Harga &amp; Paket Pasang WiFi Rumah Murah Tanpa FUP di Banyuwangi
       </h1>
       <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mb-8">
         Nikmati internet rumah cepat dan stabil mulai Rp 100.000/bulan tanpa batasan kuota (non-FUP).
@@ -64,6 +106,50 @@ const breadcrumbSchema = {
   </section>
 
   <PricingSection client:visible initialCategory="home" />
+
+  <section class="bg-gray-50 dark:bg-neutral-900 py-14 border-t border-gray-200 dark:border-neutral-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
+        Cocok untuk Setiap Kebutuhan di Rumah
+      </h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            WiFi Gaming Low Latency
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Rute langsung ke 7+ IXP nasional dan internasional untuk ping rendah dan minim packet loss saat mabar.
+          </p>
+          <a href="/panduan/wifi-gaming-low-latency-banyuwangi" class="text-sm font-semibold text-brand hover:underline">
+            Tips WiFi Gaming →
+          </a>
+        </div>
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            WFH &amp; Streaming 4K
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Koneksi unlimited tanpa FUP menjaga kecepatan tetap penuh hingga akhir bulan untuk meeting online dan hiburan keluarga.
+          </p>
+          <a href="/panduan/memilih-wifi-rumah-tanpa-fup-banyuwangi" class="text-sm font-semibold text-brand hover:underline">
+            Pilih Paket Tanpa FUP →
+          </a>
+        </div>
+        <div class="bg-white dark:bg-neutral-950 border border-gray-200 dark:border-neutral-800 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            WiFi Keluarga &amp; Kos
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            Pilihan hemat mulai Rp 100.000/bulan dengan dukungan teknisi lokal Banyuwangi dan gratis survei titik ODP.
+          </p>
+          <a href="/panduan/harga-pasang-wifi-murah-banyuwangi" class="text-sm font-semibold text-brand hover:underline">
+            Lihat Daftar Harga →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <StepsSection />
 
   <section class="bg-white dark:bg-neutral-950 py-16 border-t border-gray-200 dark:border-neutral-800">
