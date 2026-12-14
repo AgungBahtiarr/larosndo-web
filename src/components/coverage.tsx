@@ -20,7 +20,7 @@ const CoverageSection = () => {
 
   return (
     <section id="coverage" className="py-20 bg-white dark:bg-neutral-950 border-t border-gray-100 dark:border-neutral-800">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-3 text-balance">
             Cek Jangkauan Wilayah Banyuwangi
@@ -100,7 +100,7 @@ const CoverageSection = () => {
               {matchedDistrict && (
                 <a
                   href={`/jangkauan/${matchedDistrict.slug}`}
-                  className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-neutral-700 text-gray-800 dark:text-gray-200 hover:border-brand hover:text-brand text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  className="m-btn inline-flex items-center justify-center min-h-11 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-neutral-700 text-gray-800 dark:text-gray-200 hover:border-brand hover:text-brand-text text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   Info Area {matchedDistrict.name}
                 </a>
@@ -109,7 +109,7 @@ const CoverageSection = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                className="m-btn inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 Cek Titik di {activeDistrict}
                 <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />

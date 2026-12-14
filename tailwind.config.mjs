@@ -55,6 +55,7 @@ export default {
           DEFAULT: "hsl(var(--brand))",
           hover: "hsl(var(--brand-hover))",
           foreground: "hsl(var(--brand-foreground))",
+          text: "hsl(var(--brand-text))",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

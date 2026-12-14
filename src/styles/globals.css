@@ -30,6 +30,7 @@
     --brand: 27 96% 61%;
     --brand-hover: 25 95% 53%;
     --brand-foreground: 0 0% 6%;
+    --brand-text: 21 90% 40%;
     --radius: 0.5rem;
     --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1)
@@ -58,7 +59,8 @@
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%
+    --chart-5: 340 75% 55%;
+    --brand-text: 27 96% 61%;
   }
 }
 @layer base {

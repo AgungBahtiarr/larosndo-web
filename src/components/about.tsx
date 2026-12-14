@@ -7,13 +7,11 @@ import {
   GlobeIcon,
   RssIcon,
 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 
 type TabKey = "mission" | "team" | "future";
 
 const AboutSection = () => {
   const [activeTab, setActiveTab] = useState<TabKey>("mission");
-  const prefersReducedMotion = useReducedMotion();
 
   const tabContent: Record<
     TabKey,
@@ -54,14 +52,18 @@ const AboutSection = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <div className="relative">
-            <div
-              role="img"
-              aria-label="Infrastruktur server jaringan PT Lare Osing Ndo"
-              className="rounded-xl py-20 px-8 bg-[url('/server.jpeg')] h-[360px] sm:h-[440px] bg-cover bg-bottom border border-gray-200 dark:border-neutral-800"
-            />
+          <div className="relative group">
+            <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-neutral-800 h-[360px] sm:h-[440px]">
+              <img
+                src="/server.jpeg"
+                alt="Infrastruktur server jaringan PT Lare Osing Ndo"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-bottom transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
             <div className="absolute bottom-4 right-4 md:-bottom-5 md:-right-5 bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 px-5 py-3.5 rounded-xl shadow-lg">
-              <p className="text-2xl font-bold tabular-nums text-brand">
+              <p className="text-2xl font-bold tabular-nums text-brand-text">
                 Sejak 2022
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-300">
@@ -100,15 +102,12 @@ const AboutSection = () => {
               })}
             </div>
 
-            <motion.div
+            <div
               key={activeTab}
               role="tabpanel"
               id={`panel-${activeTab}`}
               aria-labelledby={`tab-${activeTab}`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: "easeOut" }}
-              className="bg-gray-50 dark:bg-neutral-900 border border-gray-200/80 dark:border-neutral-800 p-6 rounded-xl"
+              className="animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none bg-gray-50 dark:bg-neutral-900 border border-gray-200/80 dark:border-neutral-800 p-6 rounded-xl"
             >
               <div className="flex items-center gap-3 mb-3">
                 {tabContent[activeTab].icon}
@@ -119,7 +118,7 @@ const AboutSection = () => {
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                 {tabContent[activeTab].content}
               </p>
-            </motion.div>
+            </div>
             </div>
 
             <div className="mt-8 grid grid-cols-3 gap-4">

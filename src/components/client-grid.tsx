@@ -56,7 +56,9 @@ const ClientGrid = ({ title, subtitle, logos }: ClientGridProps) => {
                 key={cat.key}
                 type="button"
                 role="tab"
+                id={`client-tab-${cat.key}`}
                 aria-selected={isSelected}
+                aria-controls="client-tabpanel"
                 onClick={() => setActive(cat.key)}
                 className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                   isSelected
@@ -71,14 +73,16 @@ const ClientGrid = ({ title, subtitle, logos }: ClientGridProps) => {
         </div>
 
         <div
+          id="client-tabpanel"
           role="tabpanel"
+          aria-labelledby={`client-tab-${active}`}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"
         >
           {filtered.map((item, idx) => (
             <div
               key={item.name}
               title={item.name}
-              className={`bg-white dark:bg-neutral-100 rounded-xl border border-gray-200/90 dark:border-neutral-800 p-3 h-24 items-center justify-center shadow-sm hover:border-brand/50 transition-colors duration-150 overflow-hidden ${
+              className={`m-card bg-white dark:bg-neutral-100 rounded-xl border border-gray-200/90 dark:border-neutral-800 p-3 h-24 items-center justify-center shadow-sm hover:border-brand/50 transition-colors duration-150 overflow-hidden ${
                 active === "all" && !showAllMobile && idx >= 12
                   ? "hidden sm:flex"
                   : "flex"
@@ -99,7 +103,7 @@ const ClientGrid = ({ title, subtitle, logos }: ClientGridProps) => {
             <button
               type="button"
               onClick={() => setShowAllMobile((v) => !v)}
-              className="min-h-11 px-5 py-2.5 rounded-full text-sm font-medium border border-gray-300 dark:border-neutral-700 text-gray-700 dark:text-gray-200 hover:border-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="m-btn min-h-11 px-5 py-2.5 rounded-lg text-sm font-medium border border-gray-300 dark:border-neutral-700 text-gray-700 dark:text-gray-200 hover:border-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               {showAllMobile
                 ? "Tampilkan lebih sedikit"

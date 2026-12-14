@@ -273,7 +273,7 @@ const PricingSection = ({
             href="https://play.google.com/store/apps/details?id=com.laros.mylaros"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand font-semibold hover:underline"
+            className="text-brand-text font-semibold hover:underline"
           >
             My Laros
           </a>
@@ -302,7 +302,7 @@ const PricingCard = ({
 }) => {
   return (
     <div
-      className={`rounded-xl overflow-hidden flex flex-col h-full transition-[border-color,box-shadow] duration-200 ${
+      className={`m-card rounded-xl overflow-hidden flex flex-col h-full transition-[border-color,box-shadow] duration-200 ${
         plan.recommended
           ? "bg-white dark:bg-neutral-900 border-2 border-brand shadow-lg"
           : "bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 shadow-sm hover:shadow-md"
@@ -314,12 +314,12 @@ const PricingCard = ({
             {plan.name}
           </h3>
           {plan.recommended && (
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/60 text-brand">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/60 text-brand-text">
               Populer
             </span>
           )}
         </div>
-        <p className="text-sm font-semibold text-brand tabular-nums mb-3">
+        <p className="text-sm font-semibold text-brand-text tabular-nums mb-3">
           Kecepatan hingga {plan.speed}
         </p>
         <div className="flex items-baseline gap-1 mb-3">
@@ -761,7 +761,7 @@ const RegistrationModal = ({
                       markerRef.current = null;
                     }
                   }}
-                  className="text-brand font-semibold hover:underline"
+                  className="text-brand-text font-semibold hover:underline"
                 >
                   Hapus
                 </button>

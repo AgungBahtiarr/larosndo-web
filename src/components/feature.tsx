@@ -50,7 +50,7 @@ const FeaturesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div data-reveal className="lg:col-span-5 bg-white dark:bg-neutral-900 p-8 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
+          <div data-reveal className="m-card lg:col-span-5 bg-white dark:bg-neutral-900 p-8 rounded-2xl border border-gray-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-brand/10 mb-6">
                 <ZapIcon className="h-6 w-6 text-brand" aria-hidden="true" />
@@ -76,7 +76,7 @@ const FeaturesSection = () => {
                     </span>
                     Multi-Link Backbone
                   </span>
-                  <span className="rounded-md bg-brand/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-brand">
+                  <span className="rounded-md bg-brand/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-text">
                     Auto-Failover
                   </span>
                 </div>
@@ -101,7 +101,7 @@ const FeaturesSection = () => {
                         <span className="font-medium text-gray-600 dark:text-gray-300">
                           Jalur Utama
                         </span>
-                        <span className="font-mono text-brand font-medium">Aktif</span>
+                        <span className="font-mono text-brand-text font-medium">Aktif</span>
                       </div>
                       <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-neutral-800">
                         <div className="animate-beam absolute inset-y-0 left-0 w-1/2 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent" />

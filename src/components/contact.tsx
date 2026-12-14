@@ -22,7 +22,7 @@ const ContactSection = () => {
                   href="https://wa.me/6282141623298"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-700 dark:text-gray-200 hover:text-brand dark:hover:text-brand font-medium transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  className="text-gray-700 dark:text-gray-200 hover:text-brand-text dark:hover:text-brand font-medium transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   +62 821 4162 3298
                 </a>
@@ -35,7 +35,7 @@ const ContactSection = () => {
                 <div className="text-gray-700 dark:text-gray-200">
                   <a
                     href="mailto:isun@laros.ae"
-                    className="hover:text-brand dark:hover:text-brand transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    className="hover:text-brand-text dark:hover:text-brand transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     isun@laros.ae
                   </a>
