@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   CheckCircle2Icon,
   CheckIcon,
+  ChevronDownIcon,
   CrosshairIcon,
   MapPinIcon,
   SendIcon,
@@ -627,7 +628,7 @@ const RegistrationModal = ({
         </button>
 
         <div className="pr-10 mb-5">
-          <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-brand/10 text-brand mb-2">
+          <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-brand/10 text-brand-text mb-2">
             {planSummary}
           </span>
           <h3
@@ -647,7 +648,7 @@ const RegistrationModal = ({
               htmlFor="modal-reg-name"
               className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
             >
-              Nama Lengkap <span className="text-brand">*</span>
+              Nama Lengkap <span className="text-brand-text">*</span>
             </label>
             <input
               id="modal-reg-name"
@@ -657,7 +658,7 @@ const RegistrationModal = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Budi Santoso"
-              className="w-full min-h-11 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+              className="w-full min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
             />
           </div>
 
@@ -667,7 +668,7 @@ const RegistrationModal = ({
                 htmlFor="modal-reg-phone"
                 className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
               >
-                Nomor WhatsApp <span className="text-brand">*</span>
+                Nomor WhatsApp <span className="text-brand-text">*</span>
               </label>
               <input
                 id="modal-reg-phone"
@@ -676,29 +677,25 @@ const RegistrationModal = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Contoh: 081234567890"
-                className="w-full min-h-11 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+                className="w-full min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
               />
             </div>
 
             <div>
               <label
+                id="modal-reg-district-label"
                 htmlFor="modal-reg-district"
                 className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
               >
                 Kecamatan
               </label>
-              <select
+              <DistrictSelect
                 id="modal-reg-district"
+                labelledBy="modal-reg-district-label"
                 value={district}
-                onChange={(e) => setDistrict(e.target.value)}
-                className="w-full min-h-11 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-              >
-                {districtOptions.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+                options={districtOptions}
+                onChange={setDistrict}
+              />
             </div>
           </div>
 
@@ -707,7 +704,7 @@ const RegistrationModal = ({
               htmlFor="modal-reg-address"
               className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
             >
-              Alamat Pemasangan Lengkap <span className="text-brand">*</span>
+              Alamat Pemasangan Lengkap <span className="text-brand-text">*</span>
             </label>
             <textarea
               id="modal-reg-address"
@@ -716,7 +713,7 @@ const RegistrationModal = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Nama jalan / perumahan, RT/RW, desa/kelurahan, dan patokan terdekat"
-              className="w-full px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+              className="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
             />
           </div>
 
@@ -731,18 +728,18 @@ const RegistrationModal = ({
               <button
                 type="button"
                 onClick={() => setShowMap((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-gray-50 dark:bg-neutral-950 hover:border-brand text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="m-btn inline-flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-gray-50 dark:bg-neutral-950 hover:border-brand text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <MapPinIcon className="h-4 w-4 text-brand" aria-hidden="true" />
+                <MapPinIcon className="h-4 w-4 text-brand-text" aria-hidden="true" />
                 {showMap ? "Tutup Peta" : "Pilih Titik di Peta"}
               </button>
               <button
                 type="button"
                 onClick={handleUseCurrentLocation}
                 disabled={geoLoading}
-                className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-gray-50 dark:bg-neutral-950 hover:border-brand text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="m-btn inline-flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-gray-50 dark:bg-neutral-950 hover:border-brand text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <CrosshairIcon className="h-4 w-4 text-brand" aria-hidden="true" />
+                <CrosshairIcon className="h-4 w-4 text-brand-text" aria-hidden="true" />
                 {geoLoading ? "Mendeteksi GPS..." : "Gunakan Lokasi Saya"}
               </button>
             </div>
@@ -831,7 +828,7 @@ const RegistrationModal = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Contoh: minta survei sore hari"
-              className="w-full min-h-11 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+              className="w-full min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
             />
           </div>
 
@@ -846,7 +843,7 @@ const RegistrationModal = ({
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-brand-foreground font-semibold text-sm sm:text-base transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="m-btn w-full inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-lg bg-brand hover:bg-brand-hover text-brand-foreground font-semibold text-sm sm:text-base transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <SendIcon className="h-4 w-4" aria-hidden="true" />
             Kirim ke WhatsApp
@@ -877,6 +874,99 @@ const RegistrationModal = ({
           )}
         </form>
       </div>
+    </div>
+  );
+};
+
+const DistrictSelect = ({
+  id,
+  labelledBy,
+  value,
+  options,
+  onChange,
+}: {
+  id: string;
+  labelledBy: string;
+  value: string;
+  options: string[];
+  onChange: (val: string) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-labelledby={labelledBy}
+        onClick={() => setOpen((prev) => !prev)}
+        className="w-full min-h-11 px-3.5 py-2 rounded-lg border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm text-gray-900 dark:text-white flex items-center justify-between gap-2 text-left focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
+      >
+        <span className="truncate">{value}</span>
+        <ChevronDownIcon
+          className={`h-4 w-4 text-gray-500 shrink-0 transition-transform duration-150 ${
+            open ? "rotate-180" : ""
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-labelledby={labelledBy}
+          className="absolute left-0 right-0 z-20 mt-1 max-h-56 overflow-y-auto rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 py-1 shadow-lg"
+        >
+          {options.map((option) => {
+            const isSelected = option === value;
+            return (
+              <li key={option} role="option" aria-selected={isSelected}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(option);
+                    setOpen(false);
+                  }}
+                  className={`w-full px-3 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
+                    isSelected
+                      ? "bg-brand/10 text-brand-text font-semibold"
+                      : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-neutral-800"
+                  }`}
+                >
+                  <span className="leading-snug">{option}</span>
+                  {isSelected && (
+                    <CheckIcon className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 };
