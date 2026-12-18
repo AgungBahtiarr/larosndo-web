@@ -55,7 +55,7 @@ const AboutSection = () => {
           <div className="relative group">
             <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-neutral-800 h-[360px] sm:h-[440px]">
               <img
-                src="/server.jpeg"
+                src="/server.webp"
                 alt="Infrastruktur server jaringan PT Lare Osing Ndo"
                 loading="lazy"
                 decoding="async"

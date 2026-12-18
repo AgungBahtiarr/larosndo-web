@@ -23,7 +23,7 @@ Pelanggan cukup membayar biaya langganan bulanan sesuai paket yang dipilih (mula
 
 Proses pendaftaran bisa dilakukan dari rumah tanpa harus datang ke kantor:
 
-1. **Pilih paket** yang sesuai di halaman [Internet Rumah](/internet-rumah) atau [Dedicated Bisnis](/internet-dedicated-bisnis).
+1. **Pilih paket** yang sesuai di halaman [Internet Rumah](/internet-rumah/) atau [Dedicated Bisnis](/internet-dedicated-bisnis/).
 2. **Isi data diri singkat** pada formulir pendaftaran: nama lengkap, nomor WhatsApp aktif, kecamatan, dan alamat pemasangan lengkap beserta patokan terdekat.
 3. **Tandai titik lokasi di peta (pin GPS)** agar tim teknisi kami bisa langsung mengecek jarak tiang ODP terdekat dengan akurat.
 
@@ -41,4 +41,4 @@ Setelah WiFi terpasang, pelanggan Laros Net dapat mengunduh aplikasi **[My Laros
 - **Manajemen WiFi** secara mandiri dan lebih praktis.
 - **Kirim laporan gangguan** atau kendala teknis langsung ke tim support kami.
 
-Siap pasang? Cek kecamatan Anda di bagian jangkauan seperti [Rogojampi](/jangkauan/rogojampi), [Kabat](/jangkauan/kabat), atau [Srono](/jangkauan/srono), lalu pilih paket untuk langsung mendaftar.
+Siap pasang? Cek kecamatan Anda di bagian jangkauan seperti [Rogojampi](/jangkauan/rogojampi/), [Kabat](/jangkauan/kabat/), atau [Srono](/jangkauan/srono/), lalu pilih paket untuk langsung mendaftar.

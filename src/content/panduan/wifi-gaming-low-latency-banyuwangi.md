@@ -28,4 +28,4 @@ Artinya, trafik menuju server game di Jakarta maupun Singapura mengambil jalur y
 - **Paket Pro 25 Mbps (Rp 150.000/bulan):** Pilihan paling pas untuk gamer rumahan maupun kos. Sudah termasuk **gratis biaya pasang**, gratis sewa modem, *low latency gaming*, dan tanpa FUP.
 - **Paket Premium 50 Mbps (Rp 200.000/bulan):** Cocok jika di rumah ada beberapa orang yang mabar bersamaan sambil streaming atau live. Sudah gratis sewa modem & router.
 
-Jika suatu saat perlu cek jaringan, mengatur WiFi, atau bayar tagihan bulanan tanpa ribet, Anda tinggal buka aplikasi **[My Laros di Google Play Store](https://play.google.com/store/apps/details?id=com.laros.mylaros)**. Cek paket lengkapnya di halaman [Internet Rumah](/internet-rumah).
+Jika suatu saat perlu cek jaringan, mengatur WiFi, atau bayar tagihan bulanan tanpa ribet, Anda tinggal buka aplikasi **[My Laros di Google Play Store](https://play.google.com/store/apps/details?id=com.laros.mylaros)**. Cek paket lengkapnya di halaman [Internet Rumah](/internet-rumah/).

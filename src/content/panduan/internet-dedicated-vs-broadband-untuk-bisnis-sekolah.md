@@ -25,10 +25,10 @@ Sebaliknya, **Internet Dedicated** memberikan jalur khusus dengan rasio **1:1** 
 
 Jika gangguan internet satu jam saja sudah menghambat operasional kantor, transaksi kasir, atau jadwal ujian sekolah, sebaiknya langsung pilih jalur dedicated.
 
-Layanan bisnis PT Lare Osing Ndo di halaman [Internet Dedicated Bisnis & Sekolah](/internet-dedicated-bisnis) berjalan di atas **multi-link backbone** dengan *auto-failover* ke 7+ Internet Exchange (IXP) di Indonesia, lengkap dengan:
+Layanan bisnis PT Lare Osing Ndo di halaman [Internet Dedicated Bisnis & Sekolah](/internet-dedicated-bisnis/) berjalan di atas **multi-link backbone** dengan *auto-failover* ke 7+ Internet Exchange (IXP) di Indonesia, lengkap dengan:
 
 - **Target SLA uptime 99,5%** dan pemantauan proaktif NOC 24/7.
 - **Opsi IP Publik Statis** untuk kebutuhan server, VPN, dan sistem lokal.
 - **Dukungan BGP, VLAN, IP Transit, serta Metro-E** yang disesuaikan dengan topologi jaringan sekolah, kampus, hotel, maupun perusahaan di Banyuwangi.
 
-Untuk referensi kebutuhan lab komputer dan ujian sekolah, Anda juga dapat membaca [Panduan Kebutuhan Bandwidth Internet Sekolah untuk Ujian ANBK & CBT](/panduan/internet-sekolah-ujian-anbk-cbt-banyuwangi).
+Untuk referensi kebutuhan lab komputer dan ujian sekolah, Anda juga dapat membaca [Panduan Kebutuhan Bandwidth Internet Sekolah untuk Ujian ANBK & CBT](/panduan/internet-sekolah-ujian-anbk-cbt-banyuwangi/).

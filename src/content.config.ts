@@ -8,6 +8,7 @@ const panduan = defineCollection({
     title: z.string(),
     description: z.string(),
     publishedAt: z.string(),
+    updatedAt: z.string().optional(),
     readTime: z.string(),
     category: z.string(),
     order: z.number().optional(),

@@ -19,7 +19,7 @@ Untuk kebutuhan sekolah dan kampus, sebaiknya gunakan koneksi **Internet Dedicat
 
 ## Spesifikasi Ideal Jaringan Sekolah & Kampus
 
-PT Lare Osing Ndo sudah dipercaya oleh berbagai sekolah menengah dan perguruan tinggi di Banyuwangi (mulai dari area [Banyuwangi Kota](/jangkauan/banyuwangi-kota), [Glagah](/jangkauan/glagah), hingga [Cluring](/jangkauan/cluring)). Beberapa hal teknis yang kami sediakan untuk menunjang kelancaran ujian antara lain:
+PT Lare Osing Ndo sudah dipercaya oleh berbagai sekolah menengah dan perguruan tinggi di Banyuwangi (mulai dari area [Banyuwangi Kota](/jangkauan/banyuwangi-kota/), [Glagah](/jangkauan/glagah/), hingga [Cluring](/jangkauan/cluring/)). Beberapa hal teknis yang kami sediakan untuk menunjang kelancaran ujian antara lain:
 
 - **Pilihan Bandwidth Simetris Dedicated:** Tersedia paket **Bisnis Lite 100 Mbps** (Rp 750.000/bulan), **Bisnis Pro 300 Mbps** (Rp 1.500.000/bulan dengan target SLA uptime 99,5%), hingga **Enterprise 1 Gbps+**.
 - **Pemisahan Jalur dengan VLAN:** Trafik laboratorium komputer saat ujian dapat dipisahkan dari WiFi ruang guru maupun siswa agar tidak saling berebut bandwidth.
@@ -31,4 +31,4 @@ PT Lare Osing Ndo sudah dipercaya oleh berbagai sekolah menengah dan perguruan t
 2. Pastikan router sekolah sudah memisahkan jaringan lab ujian dan jaringan umum.
 3. Lakukan uji coba koneksi (*try out*) minimal beberapa hari sebelum ujian agar tim teknis bisa memantau kestabilan trafik.
 
-Lihat detail paket korporat dan pendidikan di halaman [Internet Dedicated Bisnis & Sekolah](/internet-dedicated-bisnis), atau pelajari juga [Perbedaan Internet Dedicated dan Broadband](/panduan/internet-dedicated-vs-broadband-untuk-bisnis-sekolah).
+Lihat detail paket korporat dan pendidikan di halaman [Internet Dedicated Bisnis & Sekolah](/internet-dedicated-bisnis/), atau pelajari juga [Perbedaan Internet Dedicated dan Broadband](/panduan/internet-dedicated-vs-broadband-untuk-bisnis-sekolah/).

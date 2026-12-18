@@ -96,9 +96,9 @@ interface NavItemsProps {
 const NavItems = ({ mobile = false, onNavigate }: NavItemsProps) => {
   const items = [
     { name: "Beranda", href: "/" },
-    { name: "Layanan", href: "/#features" },
-    { name: "Paket", href: "/#pricing" },
-    { name: "Panduan", href: "/panduan" },
+    { name: "Internet Rumah", href: "/internet-rumah/" },
+    { name: "Bisnis & Sekolah", href: "/internet-dedicated-bisnis/" },
+    { name: "Panduan", href: "/panduan/" },
     { name: "Tentang", href: "/#about" },
     { name: "Kontak", href: "/#contact" },
   ];

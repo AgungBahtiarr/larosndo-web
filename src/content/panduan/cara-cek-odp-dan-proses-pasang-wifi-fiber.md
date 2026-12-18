@@ -21,7 +21,7 @@ Semakin dekat posisi rumah dengan titik ODP yang masih memiliki slot kosong, sem
 
 Anda tidak perlu datang ke kantor kami di Pengatigan, Rogojampi hanya untuk mengecek jaringan. Cukup ikuti tiga langkah berikut:
 
-1. **Pilih paket dan kirim lokasi:** Pilih paket di halaman [Internet Rumah](/internet-rumah) atau beranda, lalu isi formulir singkat beserta **pin titik peta** alamat rumah Anda.
+1. **Pilih paket dan kirim lokasi:** Pilih paket di halaman [Internet Rumah](/internet-rumah/) atau beranda, lalu isi formulir singkat beserta **pin titik peta** alamat rumah Anda.
 2. **Cek titik ODP gratis:** Tim teknis kami akan mengecek jarak titik ODP terdekat di kecamatan Anda tanpa dipungut biaya survei.
 3. **Jadwal pemasangan & aktivasi:** Jika titik ODP tersedia, teknisi lokal datang untuk instalasi (estimasi 1×24 jam untuk area utama Banyuwangi, atau 1–2 hari kerja untuk area selatan dan barat). Untuk seluruh paket WiFi rumahan, **biaya pemasangan gratis**.
 
@@ -33,4 +33,4 @@ Begitu internet menyala, Anda tidak perlu bingung soal administrasi bulanan atau
 - Mengelola pengaturan dasar WiFi rumah secara mandiri.
 - Mengirim laporan gangguan agar tim teknisi lokal segera menindaklanjuti.
 
-Ingin cek apakah kelurahan atau desa Anda sudah terjangkau? Lihat halaman [Jangkauan Rogojampi](/jangkauan/rogojampi), [Jangkauan Banyuwangi Kota](/jangkauan/banyuwangi-kota), atau daftar kecamatan lainnya di bagian bawah halaman utama.
+Ingin cek apakah kelurahan atau desa Anda sudah terjangkau? Lihat halaman [Jangkauan Rogojampi](/jangkauan/rogojampi/), [Jangkauan Banyuwangi Kota](/jangkauan/banyuwangi-kota/), atau daftar kecamatan lainnya di bagian bawah halaman utama.

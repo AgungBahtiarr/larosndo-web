@@ -25,7 +25,7 @@ const articleSchema = {
   description: article.data.description,
   image: "https://laros.net.id/laros.png",
   datePublished: article.data.publishedAt,
-  dateModified: article.data.publishedAt,
+  dateModified: article.data.updatedAt ?? article.data.publishedAt,
   inLanguage: "id-ID",
   author: {
     "@type": "Organization",
@@ -82,7 +82,7 @@ const breadcrumbSchema = {
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-500 dark:text-gray-400">
         <a href="/" class="hover:text-brand">Beranda</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <a href="/panduan" class="hover:text-brand">Panduan</a>
+        <a href="/panduan/" class="hover:text-brand">Panduan</a>
         <span class="mx-2" aria-hidden="true">/</span>
         <span class="text-gray-900 dark:text-white font-medium">{article.data.category}</span>
       </nav>
@@ -154,7 +154,7 @@ const breadcrumbSchema = {
           {
             related.map((item) => (
               <a
-                href={`/panduan/${item.id}`}
+                href={`/panduan/${item.id}/`}
                 class="m-card block p-4 rounded-xl border border-gray-200 dark:border-neutral-800 hover:border-brand transition-colors"
               >
                 <p class="text-xs font-semibold text-brand mb-1">{item.data.category}</p>

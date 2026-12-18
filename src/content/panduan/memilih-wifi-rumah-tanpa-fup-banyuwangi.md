@@ -37,4 +37,4 @@ Setelah WiFi aktif, pelanggan Laros Net juga bisa memakai aplikasi **[My Laros d
 - Mengatur dan memantau manajemen WiFi rumah dengan praktis.
 - Mengirim laporan gangguan atau menghubungi tim bantuan teknis kapan saja.
 
-Masih bingung pilih paket yang paling pas? Cek daftar lengkapnya di halaman [Internet Rumah Tanpa FUP](/internet-rumah) atau langsung tanyakan ketersediaan jaringan di kecamatan Anda, misalnya area [Rogojampi](/jangkauan/rogojampi) maupun [Banyuwangi Kota](/jangkauan/banyuwangi-kota).
+Masih bingung pilih paket yang paling pas? Cek daftar lengkapnya di halaman [Internet Rumah Tanpa FUP](/internet-rumah/) atau langsung tanyakan ketersediaan jaringan di kecamatan Anda, misalnya area [Rogojampi](/jangkauan/rogojampi/) maupun [Banyuwangi Kota](/jangkauan/banyuwangi-kota/).
